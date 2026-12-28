@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>판틱 PANTIK — 판타스틱한 전술 | 전략·공모전 LAB &amp; 오리지널 니치 미디어</title>
+  <meta name="description" content="판틱(PANTIK)은 Fantastic(상상을 넘는 한 방)과 Tactic(치밀한 전술)을 합친 브랜드입니다. AI 협업 기반 전략·공모전 LAB과 한화이글스 레트로 스포츠 신문 '독수리 스포츠' 등 오리지널 니치 미디어를 운영합니다." />
+  <link rel="canonical" href="https://pantik.co.kr/" />
+  <meta name="theme-color" content="#060912" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PANTIK (판틱)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://pantik.co.kr/" />
+  <meta property="og:title" content="판틱 PANTIK — 판타스틱한 전술" />
+  <meta property="og:description" content="AI 협업 기반 전략·공모전 LAB과 오리지널 니치 미디어(독수리 스포츠). Fantastic + Tactic = 판틱." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="판틱 PANTIK — 판타스틱한 전술" />
+  <meta name="twitter:description" content="AI 협업 기반 전략·공모전 LAB과 오리지널 니치 미디어(독수리 스포츠)." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070A14'/%3E%3Cpath d='M21 47V17h12.5c7.5 0 12.5 4.4 12.5 10.6S41 38.2 33.5 38.2H28V47z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "PANTIK",
+    "alternateName": "판틱",
+    "url": "https://pantik.co.kr/",
+    "email": "hello@pantik.co.kr",
+    "description": "Fantastic(상상을 넘는 한 방)과 Tactic(치밀한 전술)을 결합한 판틱(PANTIK). AI 협업 기반 전략·공모전 LAB과 오리지널 니치 미디어를 운영합니다."
+  }
+  </script>
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    :root {
+      --bg: #060912;
+      --bg-soft: #0a0f1e;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f2f5ff;
+      --text-soft: #c7d0e8;
+      --muted: #97a3c4;
+      --violet: #8b5cf6;
+      --violet-light: #c4b5fd;
+      --indigo: #6366f1;
+      --cyan: #22d3ee;
+      --cyan-light: #7dd3fc;
+      --eagle: #f37321;
+      --eagle-light: #fdba74;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --header-h: 68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background:
+        radial-gradient(1000px 620px at 10% -10%, rgba(139, 92, 246, 0.20), transparent 60%),
+        radial-gradient(820px 520px at 95% 0%, rgba(34, 211, 238, 0.13), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img, svg { display: block; }
+    ::selection { background: rgba(139, 92, 246, 0.45); color: #fff; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: var(--violet); color: #fff; padding: 10px 16px; border-radius: 0 0 10px 0;
+      font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Scroll progress ---------- */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--indigo), var(--cyan));
+      z-index: 70; transition: width 0.08s linear;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      height: var(--header-h);
+      background: rgba(6, 9, 18, 0.66);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
+      border-bottom: 1px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(6, 9, 18, 0.86);
+      border-bottom-color: var(--border);
+      box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+    .nav { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; letter-spacing: 0.06em; font-size: 1.12rem;
+    }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #060912; font-weight: 900; font-size: 1.02rem; letter-spacing: 0;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+    }
+    .brand small { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-left: 2px; }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      position: relative; color: var(--muted); text-decoration: none;
+      font-size: 0.93rem; font-weight: 600; padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:not(.nav-cta)::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      border-radius: 2px; transform: scaleX(0); transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .nav-links a:not(.nav-cta):hover::after,
+    .nav-links a:not(.nav-cta).active::after { transform: scaleX(1); }
+    .nav-links .nav-cta {
+      padding: 9px 16px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      color: #e9ddff;
+    }
+    .nav-links .nav-cta:hover { background: rgba(139, 92, 246, 0.28); color: #fff; }
+
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; place-items: center;
+    }
+    .menu-toggle svg { width: 22px; height: 22px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: clamp(96px, 15vh, 150px) 0 clamp(64px, 9vh, 104px);
+      text-align: center;
+    }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 34%, #000 18%, transparent 76%);
+      mask-image: radial-gradient(ellipse 72% 66% at 50% 34%, #000 18%, transparent 76%);
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; animation: float 14s ease-in-out infinite alternate; }
+    .orb-1 { width: 440px; height: 440px; background: #7c3aed; top: -170px; left: -120px; }
+    .orb-2 { width: 380px; height: 380px; background: #0ea5e9; top: -80px; right: -130px; animation-delay: -6s; }
+    .orb-3 { width: 300px; height: 300px; background: #db2777; bottom: -170px; left: 36%; opacity: 0.22; animation-delay: -3s; }
+    @keyframes float {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, 22px, 0) scale(1.07); }
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 999px; margin-bottom: 26px;
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      background: rgba(139, 92, 246, 0.10);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      color: #dccfff; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .badge .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--cyan);
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 211, 238, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6.4vw, 4.5rem);
+      line-height: 1.1; letter-spacing: -0.035em; font-weight: 900;
+      margin: 0 0 24px;
+    }
+    .grad {
+      background: linear-gradient(100deg, #c4b5fd 0%, #818cf8 32%, #38bdf8 70%, #67e8f9 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      max-width: 680px; margin: 0 auto 38px;
+      font-size: clamp(1rem, 2.1vw, 1.18rem);
+      color: var(--text-soft); line-height: 1.8;
+    }
+    .hero-sub strong { color: #fff; font-weight: 700; }
+
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 14px;
+      font-weight: 700; font-size: 0.98rem; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn svg { width: 18px; height: 18px; transition: transform 0.2s ease; }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 46%, #22d3ee 100%);
+      color: #060912;
+      box-shadow: 0 14px 34px -14px rgba(99, 102, 241, 0.75);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -14px rgba(99, 102, 241, 0.9); }
+    .btn-ghost {
+      border-color: var(--border); background: rgba(255, 255, 255, 0.04); color: var(--text);
+    }
+    .btn-ghost:hover { border-color: rgba(139, 92, 246, 0.5); background: rgba(139, 92, 246, 0.10); transform: translateY(-2px); }
+    .btn-lg { padding: 16px 32px; font-size: 1.05rem; border-radius: 16px; }
+
+    .hero-axes {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+      margin-top: 52px;
+    }
+    .axis-chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 14px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03);
+      color: var(--muted); font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .axis-chip b { color: var(--cyan); font-size: 0.74rem; letter-spacing: 0.1em; font-weight: 800; }
+    .axis-chip:hover {
+      color: #fff; border-color: rgba(139, 92, 246, 0.5);
+      background: rgba(139, 92, 246, 0.08); transform: translateY(-2px);
+    }
+
+    /* ---------- Sections ---------- */
+    main { display: block; }
+    .section { position: relative; padding: clamp(68px, 8.5vw, 104px) 0; }
+    section[id], article[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+    .section + .section { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+    .section-head { margin-bottom: 42px; max-width: 780px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 14px;
+    }
+    .kicker::before {
+      content: ""; width: 22px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+      line-height: 1.22; letter-spacing: -0.025em; font-weight: 800;
+      margin: 0 0 14px;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.8; }
+
+    /* ---------- Formula ---------- */
+    .formula {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1.35fr; gap: 16px;
+      align-items: stretch;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    }
+    .formula::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(520px 220px at 50% 0%, rgba(139, 92, 246, 0.16), transparent 70%);
+    }
+    .formula-item {
+      position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+      padding: 24px 20px; text-align: center;
+      border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(8, 12, 24, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .formula-item:hover { transform: translateY(-3px); border-color: rgba(139, 92, 246, 0.35); }
+    .formula-item.result {
+      border-color: rgba(139, 92, 246, 0.42);
+      background: linear-gradient(160deg, rgba(139, 92, 246, 0.20), rgba(34, 211, 238, 0.08));
+    }
+    .formula-word { font-size: clamp(1.2rem, 2vw, 1.4rem); font-weight: 800; letter-spacing: 0.02em; }
+    .formula-word span { margin-left: 4px; font-size: 0.82rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .formula-item p { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+    .formula-op { display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--violet-light); }
+
+    @media (max-width: 860px) {
+      .formula { grid-template-columns: 1fr; padding: 16px; gap: 10px; }
+      .formula-op { padding: 2px 0; }
+      .formula-item { padding: 20px 16px; }
+    }
+
+    /* ---------- Pillars ---------- */
+    .pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .pillar {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      padding: clamp(24px, 3vw, 34px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(18, 24, 44, 0.92), rgba(10, 14, 28, 0.94));
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pillar::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(420px 240px at 100% 0%, rgba(139, 92, 246, 0.22), transparent 70%);
+    }
+    .pillar::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+    }
+    .pillar:hover {
+      transform: translateY(-5px);
+      border-color: rgba(139, 92, 246, 0.45);
+      box-shadow: 0 28px 64px -28px rgba(124, 58, 237, 0.5);
+    }
+    .pillar.media::before { background: radial-gradient(420px 240px at 100% 0%, rgba(243, 115, 33, 0.20), transparent 70%); }
+    .pillar.media::after { background: linear-gradient(90deg, var(--eagle), #fbbf24); }
+    .pillar.media:hover {
+      border-color: rgba(243, 115, 33, 0.5);
+      box-shadow: 0 28px 64px -28px rgba(243, 115, 33, 0.4);
+    }
+
+    .pillar-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .pillar-no { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.16em; color: var(--violet-light); }
+    .pillar.media .pillar-no { color: var(--eagle-light); }
+    .pillar-icon {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.32); color: #ddd6fe;
+    }
+    .pillar.media .pillar-icon { background: rgba(243, 115, 33, 0.14); border-color: rgba(243, 115, 33, 0.36); color: var(--eagle-light); }
+    .pillar-icon svg { width: 26px; height: 26px; }
+
+    .pillar h3 { position: relative; z-index: 1; margin: 0 0 12px; font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; }
+    .pillar-desc { position: relative; z-index: 1; margin: 0 0 24px; color: var(--text-soft); font-size: 0.97rem; line-height: 1.8; }
+
+    .pipeline { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .pipeline li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 13px 14px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.89rem; color: var(--muted); line-height: 1.6;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .pipeline li:hover { background: rgba(139, 92, 246, 0.09); border-color: rgba(139, 92, 246, 0.32); transform: translateX(4px); }
+    .pipeline li > span {
+      flex: none; width: 28px; height: 28px; margin-top: 1px; border-radius: 9px;
+      display: grid; place-items: center;
+      font-size: 0.7rem; font-weight: 800; color: #060912;
+      background: linear-gradient(135deg, var(--violet-light), var(--cyan));
+    }
+    .pipeline strong { display: block; margin-bottom: 2px; color: #eef1ff; font-size: 0.95rem; font-weight: 700; }
+
+    .feature-card {
+      position: relative; z-index: 1; margin-bottom: 18px; padding: 22px;
+      border-radius: 20px; border: 1px solid rgba(243, 115, 33, 0.35);
+      background: linear-gradient(160deg, rgba(243, 115, 33, 0.15), rgba(18, 24, 40, 0.88) 58%);
+    }
+    .feature-tag { display: inline-block; margin-bottom: 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; color: var(--eagle-light); }
+    .feature-card h4 { margin: 0 0 10px; font-size: 1.28rem; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .feature-card p { margin: 0 0 16px; color: var(--text-soft); font-size: 0.92rem; line-height: 1.75; }
+    .btn-eagle {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--eagle), #fbbf24);
+      color: #1a1206; font-weight: 800; font-size: 0.9rem; text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-eagle svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+    .btn-eagle:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(243, 115, 33, 0.65); }
+    .btn-eagle:hover svg { transform: translate(2px, -2px); }
+    .fineprint { margin: 12px 0 0 !important; font-size: 0.75rem !important; color: #8c96b4 !important; line-height: 1.55 !important; }
+    .more { position: relative; z-index: 1; margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ---------- AI Architecture ---------- */
+    .ai-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .ai-card {
+      position: relative; padding: 24px;
+      border-radius: 22px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .ai-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.42);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.08), rgba(255, 255, 255, 0.02));
+    }
+    .ai-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .ai-step { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; color: var(--cyan); }
+    .ai-icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.28); color: #a5f3fc;
+    }
+    .ai-icon svg { width: 22px; height: 22px; }
+    .ai-card h3 { margin: 14px 0 8px; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+    .ai-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
+
+    /* ---------- Contact ---------- */
+    .contact-box {
+      position: relative; overflow: hidden; text-align: center;
+      padding: clamp(44px, 6vw, 72px) clamp(22px, 5vw, 60px);
+      border-radius: 32px; border: 1px solid rgba(139, 92, 246, 0.36);
+      background:
+        radial-gradient(620px 280px at 50% 0%, rgba(139, 92, 246, 0.26), transparent 70%),
+        linear-gradient(180deg, rgba(17, 23, 44, 0.92), rgba(8, 12, 24, 0.96));
+    }
+    .contact-box::after {
+      content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+    }
+    .contact-box .kicker { justify-content: center; }
+    .contact-box .kicker::after {
+      content: ""; width: 22px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+    .contact-box h2 { margin-bottom: 14px; }
+    .contact-box p { max-width: 540px; margin: 0 auto 28px; color: var(--text-soft); font-size: 1rem; line-height: 1.8; }
+    .contact-note { margin: 18px 0 0 !important; font-size: 0.84rem !important; color: #8c96b4 !important; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.06); padding: 34px 0 44px; color: #8c96b4; font-size: 0.86rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-soft); }
+    .footer-brand .brand-mark { width: 24px; height: 24px; border-radius: 7px; font-size: 0.8rem; }
+    footer p { margin: 0; }
+
+    /* ---------- Back to top ---------- */
+    .to-top {
+      position: fixed; right: 20px; bottom: 22px; z-index: 40;
+      width: 44px; height: 44px; border-radius: 14px; cursor: pointer;
+      display: grid; place-items: center;
+      border: 1px solid var(--border-strong);
+      background: rgba(12, 17, 32, 0.85); color: #e9edff;
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .to-top svg { width: 20px; height: 20px; }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top:hover { border-color: rgba(139, 92, 246, 0.55); background: rgba(139, 92, 246, 0.2); }
+
+    /* ---------- Reveal ---------- */
+    .js .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .pillars { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .menu-toggle { display: grid; }
+      .nav-links {
+        position: absolute; top: calc(var(--header-h) + 8px); left: 4%; right: 4%;
+        display: none; flex-direction: column; align-items: stretch; gap: 4px;
+        padding: 12px; border-radius: 18px;
+        background: rgba(10, 14, 28, 0.97); border: 1px solid var(--border);
+        box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.7);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 14px; border-radius: 10px; font-size: 0.95rem; }
+      .nav-links a:hover { background: rgba(139, 92, 246, 0.1); }
+      .nav-links a:not(.nav-cta)::after { display: none; }
+      .nav-links .nav-cta { margin-top: 4px; text-align: center; padding: 12px 14px; }
+    }
+    @media (max-width: 560px) {
+      .ai-grid { grid-template-columns: 1fr; }
+      .hero-axes { flex-direction: column; align-items: stretch; }
+      .axis-chip { justify-content: center; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .cta-row .btn { width: 100%; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .orb, .badge .dot { animation: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="판틱 홈으로 이동">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PANTIK<small>판틱</small></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="nav-links" id="nav" aria-label="주요 메뉴">
+        <a href="#meaning">브랜드 의미</a>
+        <a href="#pillars">핵심 사업</a>
+        <a href="#ai">AI 협업</a>
+        <a href="#contact" class="nav-cta">협업·광고 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="badge reveal"><span class="dot" aria-hidden="true"></span>판틱 (PANTIK) · Fantastic × Tactic</div>
+        <h1 class="reveal" style="--delay:80ms"><span class="grad">판타스틱한 전술</span>로<br />판을 짭니다</h1>
+        <p class="hero-sub reveal" style="--delay:160ms">
+          판틱(PANTIK)은 <strong>Fantastic</strong>(상상을 넘는 한 방)과 <strong>Tactic</strong>(치밀한 전술)을 합친 이름입니다.
+          AI 협업으로 <strong>전략·공모전</strong> 과제를 설계하고, 열성 팬덤이 찾는 <strong>오리지널 니치 미디어</strong>를 기획·발행합니다.
+        </p>
+        <div class="cta-row reveal" style="--delay:240ms">
+          <a href="#pillars" class="btn btn-primary">
+            핵심 사업 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">협업·광고 문의</a>
+        </div>
+        <div class="hero-axes reveal" style="--delay:320ms">
+          <a href="#lab" class="axis-chip"><b>01</b>전략 · 공모전 LAB</a>
+          <a href="#media" class="axis-chip"><b>02</b>오리지널 니치 미디어</a>
+          <a href="#ai" class="axis-chip"><b>03</b>AI 협업 아키텍처</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND MEANING -->
+    <section class="section" id="meaning">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Brand Identity</div>
+          <h2>이름에 담긴 뜻</h2>
+          <p class="lead">판타스틱(Fantastic)의 ‘판’, 전술(Tactic)의 ‘틱’. 상상을 넘는 한 방과 치밀한 전술을 합치면 판틱(PANTIK)이 됩니다.</p>
+        </div>
+        <div class="formula reveal">
+          <div class="formula-item">
+            <div class="formula-word">PAN <span>판 · Fantastic</span></div>
+            <p>상상을 넘는 대담한 한 방</p>
+          </div>
+          <div class="formula-op" aria-hidden="true">+</div>
+          <div class="formula-item">
+            <div class="formula-word">TIK <span>틱 · Tactic</span></div>
+            <p>데이터와 검증으로 짜는 치밀한 전술</p>
+          </div>
+          <div class="formula-op" aria-hidden="true">=</div>
+          <div class="formula-item result">
+            <div class="formula-word grad">PANTIK <span>판틱</span></div>
+            <p>판타스틱한 전술 — 생각에서 끝나지 않고 실제로 굴러가는 판</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE BUSINESS -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Core Business</div>
+          <h2>판틱의 두 가지 핵심 축</h2>
+          <p class="lead">문제를 설계해 결과물로 만드는 전략·공모전 LAB, 팬덤이 모이는 콘텐츠 자산을 쌓는 오리지널 니치 미디어. 판틱은 이 두 축을 중심으로 움직입니다.</p>
+        </div>
+
+        <div class="pillars">
+          <!-- 1. Strategy & Contest Lab -->
+          <article class="pillar reveal" id="lab">
+            <div class="pillar-top">
+              <span class="pillar-no">CORE 01</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2"/></svg>
+              </span>
+            </div>
+            <h3>전략 · 공모전 LAB</h3>
+            <p class="pillar-desc">AI 협업 기반으로 정책·아이디어·비즈니스 모델을 설계합니다. 공모전 리서치부터 요건 분석, 초안 작성, 검증, 제출 마감까지 하나의 파이프라인으로 이어 갑니다.</p>
+            <ul class="pipeline">
+              <li>
+                <span>01</span>
+                <div><strong>리서치</strong>공모 요강·마감·자격·심사 기준을 수집해 한눈에 정리</div>
+              </li>
+              <li>
+                <span>02</span>
+                <div><strong>설계</strong>정책·아이디어·비즈니스 모델을 구조화하고 차별점을 세웁니다</div>
+              </li>
+              <li>
+                <span>03</span>
+                <div><strong>검증</strong>레드팀·팩트체크·요건 대조로 빈틈과 리스크를 줄입니다</div>
+              </li>
+              <li>
+                <span>04</span>
+                <div><strong>제출</strong>양식·첨부·마감 체크리스트로 마무리까지 챙깁니다</div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- 2. Original Niche Media -->
+          <article class="pillar media reveal" id="media" style="--delay:100ms">
+            <div class="pillar-top">
+              <span class="pillar-no">CORE 02</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4v3H7z"/><path d="M13 9h4M13 12h4M7 15h10"/></svg>
+              </span>
+            </div>
+            <h3>오리지널 니치 미디어</h3>
+            <p class="pillar-desc">열성 팬덤이 기다리는 주제를 고르고, AI 제작 파이프라인으로 취재·편집·발행을 이어 갑니다. 작은 주제라도 깊이 파고드는 오리지널 타이틀을 만듭니다.</p>
+
+            <div class="feature-card">
+              <div class="feature-tag">FLAGSHIP TITLE</div>
+              <h4>독수리 스포츠</h4>
+              <p>1980년대 갱지 스포츠 신문 감성으로 한화이글스 소식을 전하는 레트로 스포츠 신문. 호수별 지면과 선수 기록실을 웹에서 바로 볼 수 있고, 호수마다 카드뉴스로 정리해 인스타그램·스레드(@hanwhaeagles_news)에도 발행합니다.</p>
+              <a class="btn-eagle" href="https://nocoolhj-cpu.github.io/eagle-sports/" target="_blank" rel="noopener noreferrer">
+                독수리 스포츠 보러 가기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <p class="fineprint">독수리 스포츠는 한화이글스 구단과 공식 제휴 관계가 없는 비공식 팬 미디어입니다.</p>
+            </div>
+
+            <p class="more">야구를 시작으로, 열성 팬층이 뚜렷한 주제의 다음 타이틀도 이어 붙일 계획입니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI COLLABORATION -->
+    <section class="section" id="ai">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">AI Collaboration Architecture</div>
+          <h2>판틱은 이렇게 일합니다</h2>
+          <p class="lead">사람이 방향과 결정을 맡고, AI 팀이 조사·설계·검증·자동화를 분담합니다. 역할을 나누고 서로 검수하는 구조로 한 판의 속도와 완성도를 함께 끌어올립니다.</p>
+        </div>
+        <div class="ai-grid">
+          <article class="ai-card reveal">
+            <div class="ai-top">
+              <span class="ai-step">01 · PI</span>
+              <span class="ai-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg>
+              </span>
+            </div>
+            <h3>PI · 총괄</h3>
+            <p>목표와 우선순위를 정리하고, 작업을 나눠 맡기며 최종 결과물을 검수합니다.</p>
+          </article>
+
+          <article class="ai-card reveal" style="--delay:80ms">
+            <div class="ai-top">
+              <span class="ai-step">02 · RESEARCH</span>
+              <span class="ai-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+              </span>
+            </div>
+            <h3>리서치</h3>
+            <p>공모 요강, 트렌드, 시장 자료를 수집하고 의사결정에 필요한 형태로 요약합니다.</p>
+          </article>
+
+          <article class="ai-card reveal" style="--delay:160ms">
+            <div class="ai-top">
+              <span class="ai-step">03 · VERIFY</span>
+              <span class="ai-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+              </span>
+            </div>
+            <h3>검증</h3>
+            <p>팩트체크, 레드팀 반론, 요건 대조로 놓치기 쉬운 빈틈을 찾아냅니다.</p>
+          </article>
+
+          <article class="ai-card reveal" style="--delay:240ms">
+            <div class="ai-top">
+              <span class="ai-step">04 · AUTOMATE</span>
+              <span class="ai-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 0-14.3-4.9L4 9"/><path d="M4 4v5h5"/><path d="M4 12a8 8 0 0 0 14.3 4.9L20 15"/><path d="M20 20v-5h-5"/></svg>
+              </span>
+            </div>
+            <h3>자동화</h3>
+            <p>수집·집계·발행·알림처럼 반복되는 일을 파이프라인으로 묶어 굴립니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="kicker">Contact</div>
+          <h2>함께 판을 짜고 싶으신가요?</h2>
+          <p>공모전·전략 협업, 미디어 제휴, 광고 문의는 아래 공식 이메일로 편하게 연락 주세요.</p>
+          <a href="mailto:hello@pantik.co.kr" class="btn btn-primary btn-lg">
+            hello@pantik.co.kr
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          </a>
+          <p class="contact-note">협업 · 광고 · 제안 모두 환영합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true">P</span>PANTIK 판틱</span>
+      <p>© 2026 PANTIK (판틱). All rights reserved. · pantik.co.kr</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      var header = document.getElementById('header');
+      var bar = document.getElementById('progress');
+      var toTop = document.getElementById('toTop');
+      var nav = document.getElementById('nav');
+      var toggle = document.getElementById('menuToggle');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+      var sectionIds = ['meaning', 'pillars', 'ai', 'contact'];
+      var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function onScroll() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) { bar.style.width = (docH > 0 ? Math.min(100, (y / docH) * 100) : 0) + '%'; }
+        if (header) { header.classList.toggle('scrolled', y > 8); }
+        if (toTop) { toTop.classList.toggle('show', y > 560); }
+
+        var current = '';
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= 150) { current = sections[i].id; }
+        }
+        navLinks.forEach(function (a) {
+          var active = a.getAttribute('href') === '#' + current;
+          a.classList.toggle('active', active);
+          if (active) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      // Scroll reveal
+      var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // Mobile menu
+      function closeMenu() {
+        if (!nav || !toggle) return;
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '메뉴 열기');
+      }
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        });
+        nav.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('a')) { closeMenu(); }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { closeMenu(); }
+        });
+        document.addEventListener('click', function (e) {
+          if (!nav.classList.contains('open')) return;
+          if (nav.contains(e.target) || toggle.contains(e.target)) return;
+          closeMenu();
+        });
+      }
+
+      // Back to top
+      if (toTop) {
+        toTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

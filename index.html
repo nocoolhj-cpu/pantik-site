@@ -18,7 +18,8 @@
   <meta name="twitter:title" content="판틱 PANTIK — 판타스틱한 전술" />
   <meta name="twitter:description" content="AI 협업 기반 전략·공모전 LAB과 오리지널 니치 미디어(독수리 스포츠)." />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070A14'/%3E%3Cpath d='M21 47V17h12.5c7.5 0 12.5 4.4 12.5 10.6S41 38.2 33.5 38.2H28V47z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
@@ -30,6 +31,7 @@
     "name": "PANTIK",
     "alternateName": "판틱",
     "url": "https://pantik.co.kr/",
+    "logo": "https://pantik.co.kr/favicon.svg",
     "email": "hello@pantik.co.kr",
     "description": "Fantastic(상상을 넘는 한 방)과 Tactic(치밀한 전술)을 결합한 판틱(PANTIK). AI 협업 기반 전략·공모전 LAB과 오리지널 니치 미디어를 운영합니다."
   }
@@ -116,11 +118,10 @@
       text-decoration: none; font-weight: 800; letter-spacing: 0.06em; font-size: 1.12rem;
     }
     .brand-mark {
-      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      color: #060912; font-weight: 900; font-size: 1.02rem; letter-spacing: 0;
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+      width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto;
+      filter: drop-shadow(0 0 12px rgba(124, 92, 255, 0.42));
     }
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
     .brand small { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-left: 2px; }
 
     .nav-links { display: flex; align-items: center; gap: 26px; }
@@ -444,7 +445,7 @@
     footer { border-top: 1px solid rgba(255, 255, 255, 0.06); padding: 34px 0 44px; color: #8c96b4; font-size: 0.86rem; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .footer-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-soft); }
-    .footer-brand .brand-mark { width: 24px; height: 24px; border-radius: 7px; font-size: 0.8rem; }
+    .footer-brand .brand-mark { width: 24px; height: 24px; filter: none; }
     footer p { margin: 0; }
 
     /* ---------- Back to top ---------- */
@@ -516,7 +517,23 @@
   <header class="site-header" id="header">
     <div class="container nav">
       <a href="#top" class="brand" aria-label="판틱 홈으로 이동">
-        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand-grad-1" x1="10" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7C5CFF"></stop>
+                <stop offset="100%" stop-color="#2DD4BF"></stop>
+              </linearGradient>
+              <linearGradient id="brand-grad-2" x1="20" y1="10" x2="56" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2DD4BF"></stop>
+                <stop offset="100%" stop-color="#7C5CFF"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M22 8L30 24L22 56L14 28L22 8Z" fill="url(#brand-grad-1)"></path>
+            <path d="M22 14L54 22L36 34L22 28L22 14Z" fill="url(#brand-grad-2)" fill-opacity="0.9"></path>
+            <path d="M26 20L27.5 23.5L31 25L27.5 26.5L26 30L24.5 26.5L21 25L24.5 23.5L26 20Z" fill="#080B12"></path>
+          </svg>
+        </span>
         <span>PANTIK<small>판틱</small></span>
       </a>
 
@@ -734,7 +751,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span class="footer-brand"><span class="brand-mark" aria-hidden="true">P</span>PANTIK 판틱</span>
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="brand-foot-grad-1" x1="10" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7C5CFF"></stop><stop offset="100%" stop-color="#2DD4BF"></stop></linearGradient><linearGradient id="brand-foot-grad-2" x1="20" y1="10" x2="56" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2DD4BF"></stop><stop offset="100%" stop-color="#7C5CFF"></stop></linearGradient></defs><path d="M22 8L30 24L22 56L14 28L22 8Z" fill="url(#brand-foot-grad-1)"></path><path d="M22 14L54 22L36 34L22 28L22 14Z" fill="url(#brand-foot-grad-2)" fill-opacity="0.9"></path><path d="M26 20L27.5 23.5L31 25L27.5 26.5L26 30L24.5 26.5L21 25L24.5 23.5L26 20Z" fill="#080B12"></path></svg></span>PANTIK 판틱</span>
       <p>© 2026 PANTIK (판틱). All rights reserved. · pantik.co.kr</p>
     </div>
   </footer>
